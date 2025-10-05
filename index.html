@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Basics Playground</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fira Code for code blocks, and Inter for UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* bg-slate-50 */
+        }
+        .code-block {
+            font-family: 'Fira Code', monospace;
+            background-color: #1e293b; /* bg-slate-800 */
+            color: #e2e8f0; /* text-slate-200 */
+            padding: 1rem;
+            border-radius: 0.5rem;
+            white-space: pre-wrap;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .btn-nav.active {
+            background-color: #0ea5e9; /* bg-sky-500 */
+            color: white;
+            font-weight: 600;
+        }
+        .btn {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .output-box {
+            background-color: #f1f5f9; /* bg-slate-100 */
+            border: 2px dashed #cbd5e1; /* border-slate-300 */
+            min-height: 80px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-4xl mx-auto bg-white p-6 md:p-8 rounded-2xl shadow-xl">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-sky-600">JavaScript Basics Playground</h1>
+            <p class="text-gray-500 mt-2">Learn by doing! Try out the fundamental syntax of JavaScript.</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="flex justify-center flex-wrap gap-2 md:gap-4 mb-8 p-2 bg-slate-100 rounded-lg">
+            <button data-topic="if-else" class="btn-nav w-full md:w-auto px-4 py-2 rounded-md transition-colors duration-200 active">If / Else</button>
+            <button data-topic="for-loop" class="btn-nav w-full md:w-auto px-4 py-2 rounded-md transition-colors duration-200">For Loop</button>
+            <button data-topic="while-loop" class="btn-nav w-full md:w-auto px-4 py-2 rounded-md transition-colors duration-200">While Loop</button>
+            <button data-topic="logical-operators" class="btn-nav w-full md:w-auto px-4 py-2 rounded-md transition-colors duration-200">Logical Operators</button>
+        </nav>
+
+        <!-- Content Area -->
+        <main>
+            <!-- If/Else Section -->
+            <div id="if-else" class="topic-content space-y-6">
+                <h2 class="text-2xl font-bold text-gray-800">Conditional Logic: <span class="text-sky-600">If / Else</span></h2>
+                <p>The <code>if/else</code> statement runs a block of code if a condition is true, and another block if it's false. It's like making a decision.</p>
+                <div class="code-block">
+                    <span class="text-purple-400">let</span> <span class="text-sky-400">yourNumber</span> = <span class="text-orange-400">15</span>;<br>
+                    <span class="text-pink-400">if</span> (<span class="text-sky-400">yourNumber</span> > <span class="text-orange-400">10</span>) {<br>
+                    &nbsp;&nbsp;<span class="text-green-400">// This code runs if the number is greater than 10</span><br>
+                    } <span class="text-pink-400">else</span> {<br>
+                    &nbsp;&nbsp;<span class="text-green-400">// This code runs otherwise</span><br>
+                    }
+                </div>
+                <div class="border-t pt-6">
+                    <h3 class="font-semibold text-lg mb-2">Try it yourself:</h3>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="number" id="ifElseInput" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition" placeholder="Enter a number...">
+                        <button id="ifElseBtn" class="px-6 py-3 bg-sky-500 text-white font-semibold rounded-lg hover:bg-sky-600 transition-transform transform hover:scale-105 btn">Check Number</button>
+                    </div>
+                    <p class="mt-4 font-semibold">Result:</p>
+                    <div id="ifElseOutput" class="output-box p-4 rounded-lg mt-2 font-mono text-gray-700"></div>
+                </div>
+            </div>
+
+            <!-- For Loop Section -->
+            <div id="for-loop" class="topic-content space-y-6 hidden">
+                <h2 class="text-2xl font-bold text-gray-800">Repeating Actions: <span class="text-sky-600">The 'For' Loop</span></h2>
+                <p>A <code>for</code> loop is perfect for running a piece of code a specific number of times. It has three parts: an initializer, a condition, and an incrementer.</p>
+                <div class="code-block">
+                    <span class="text-pink-400">for</span> (<span class="text-purple-400">let</span> <span class="text-sky-400">i</span> = <span class="text-orange-400">1</span>; <span class="text-sky-400">i</span> &lt;= <span class="text-orange-400">5</span>; <span class="text-sky-400">i</span>++) {<br>
+                    &nbsp;&nbsp;<span class="text-green-400">// This code will run 5 times</span><br>
+                    }
+                </div>
+                <div class="border-t pt-6">
+                    <h3 class="font-semibold text-lg mb-2">Try it yourself:</h3>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="number" id="forLoopInput" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition" placeholder="Count up to...">
+                        <button id="forLoopBtn" class="px-6 py-3 bg-sky-500 text-white font-semibold rounded-lg hover:bg-sky-600 transition-transform transform hover:scale-105 btn">Run Loop</button>
+                    </div>
+                    <p class="mt-4 font-semibold">Result:</p>
+                    <div id="forLoopOutput" class="output-box p-4 rounded-lg mt-2 font-mono text-gray-700"></div>
+                </div>
+            </div>
+
+            <!-- While Loop Section -->
+            <div id="while-loop" class="topic-content space-y-6 hidden">
+                <h2 class="text-2xl font-bold text-gray-800">Conditional Looping: <span class="text-sky-600">The 'While' Loop</span></h2>
+                <p>A <code>while</code> loop keeps running as long as its condition is true. It's useful when you don't know exactly how many times you need to loop.</p>
+                <div class="code-block">
+                    <span class="text-purple-400">let</span> <span class="text-sky-400">count</span> = <span class="text-orange-400">0</span>;<br>
+                    <span class="text-pink-400">while</span> (<span class="text-sky-400">count</span> &lt; <span class="text-orange-400">3</span>) {<br>
+                    &nbsp;&nbsp;<span class="text-green-400">// This code runs as long as count is less than 3</span><br>
+                    &nbsp;&nbsp;<span class="text-sky-400">count</span>++;<br>
+                    }
+                </div>
+                <div class="border-t pt-6">
+                    <h3 class="font-semibold text-lg mb-2">Try it yourself:</h3>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="number" id="whileLoopInput" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition" placeholder="Stop when clicks reach...">
+                        <button id="whileLoopBtn" class="px-6 py-3 bg-sky-500 text-white font-semibold rounded-lg hover:bg-sky-600 transition-transform transform hover:scale-105 btn">Run Loop</button>
+                    </div>
+                    <p class="mt-4 font-semibold">Result:</p>
+                    <div id="whileLoopOutput" class="output-box p-4 rounded-lg mt-2 font-mono text-gray-700"></div>
+                </div>
+            </div>
+
+            <!-- Logical Operators Section -->
+            <div id="logical-operators" class="topic-content space-y-6 hidden">
+                <h2 class="text-2xl font-bold text-gray-800">Combining Conditions: <span class="text-sky-600">Logical Operators</span></h2>
+                <p>Logical operators are used to combine multiple conditions. The main ones are <code>&&</code> (AND), <code>||</code> (OR), and <code>!</code> (NOT).</p>
+                <div class="code-block">
+                    <span class="text-purple-400">let</span> <span class="text-sky-400">isHungry</span> = <span class="text-orange-400">true</span>;<br>
+                    <span class="text-purple-400">let</span> <span class="text-sky-400">hasFood</span> = <span class="text-orange-400">true</span>;<br><br>
+                    <span class="text-green-400">// AND (&&): both must be true</span><br>
+                    <span class="text-pink-400">if</span> (<span class="text-sky-400">isHungry</span> && <span class="text-sky-400">hasFood</span>) { <span class="text-green-400">/* Time to eat! */</span> }<br><br>
+                    <span class="text-green-400">// OR (||): at least one must be true</span><br>
+                    <span class="text-pink-400">if</span> (<span class="text-sky-400">isTired</span> || <span class="text-sky-400">isBored</span>) { <span class="text-green-400">/* Time to rest. */</span> }<br><br>
+                    <span class="text-green-400">// NOT (!): inverts the value (true becomes false)</span><br>
+                    <span class="text-pink-400">if</span> (!<span class="text-sky-400">isRaining</span>) { <span class="text-green-400">/* Go outside! */</span> }
+                </div>
+                <div class="border-t pt-6">
+                    <h3 class="font-semibold text-lg mb-2">Try it yourself: Check Permissions</h3>
+                    <p class="mb-4">Check the boxes to see how the final result changes based on the conditions.</p>
+                    <div class="space-y-4">
+                        <label class="flex items-center space-x-3 p-3 bg-white rounded-lg border-2 border-gray-200 cursor-pointer">
+                            <input type="checkbox" id="logicalOp1" class="h-5 w-5 rounded text-sky-500 focus:ring-sky-500">
+                            <span>Is the user logged in? (Condition A)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 bg-white rounded-lg border-2 border-gray-200 cursor-pointer">
+                            <input type="checkbox" id="logicalOp2" class="h-5 w-5 rounded text-sky-500 focus:ring-sky-500">
+                            <span>Is the user an admin? (Condition B)</span>
+                        </label>
+                    </div>
+                    <p class="mt-4 font-semibold">Result:</p>
+                    <div id="logicalOpOutput" class="output-box p-4 rounded-lg mt-2 font-mono text-gray-700"></div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navigation Logic
+            const navButtons = document.querySelectorAll('.btn-nav');
+            const topicContents = document.querySelectorAll('.topic-content');
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const topic = button.dataset.topic;
+
+                    // Update button styles
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    // Show the correct content
+                    topicContents.forEach(content => {
+                        if (content.id === topic) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // --- If/Else Playground ---
+            const ifElseInput = document.getElementById('ifElseInput');
+            const ifElseBtn = document.getElementById('ifElseBtn');
+            const ifElseOutput = document.getElementById('ifElseOutput');
+
+            const checkNumber = () => {
+                const number = parseFloat(ifElseInput.value);
+                if (isNaN(number)) {
+                    ifElseOutput.textContent = "Please enter a valid number.";
+                    return;
+                }
+                if (number > 10) {
+                    ifElseOutput.textContent = `The number ${number} is greater than 10. The 'if' block ran!`;
+                } else {
+                    ifElseOutput.textContent = `The number ${number} is not greater than 10. The 'else' block ran!`;
+                }
+            };
+            ifElseBtn.addEventListener('click', checkNumber);
+            ifElseInput.addEventListener('keydown', e => e.key === 'Enter' && checkNumber());
+
+            // --- For Loop Playground ---
+            const forLoopInput = document.getElementById('forLoopInput');
+            const forLoopBtn = document.getElementById('forLoopBtn');
+            const forLoopOutput = document.getElementById('forLoopOutput');
+
+            const runForLoop = () => {
+                const count = parseInt(forLoopInput.value);
+                if (isNaN(count) || count <= 0 || count > 100) {
+                    forLoopOutput.textContent = "Please enter a positive number between 1 and 100.";
+                    return;
+                }
+                let result = '';
+                for (let i = 1; i <= count; i++) {
+                    result += `Count is: ${i}\n`;
+                }
+                forLoopOutput.textContent = result;
+            };
+            forLoopBtn.addEventListener('click', runForLoop);
+            forLoopInput.addEventListener('keydown', e => e.key === 'Enter' && runForLoop());
+
+            // --- While Loop Playground ---
+            const whileLoopInput = document.getElementById('whileLoopInput');
+            const whileLoopBtn = document.getElementById('whileLoopBtn');
+            const whileLoopOutput = document.getElementById('whileLoopOutput');
+            
+            const runWhileLoop = () => {
+                const limit = parseInt(whileLoopInput.value);
+                if (isNaN(limit) || limit <= 0 || limit > 100) {
+                    whileLoopOutput.textContent = "Please enter a positive number between 1 and 100.";
+                    return;
+                }
+                let count = 0;
+                let result = '';
+                while (count < limit) {
+                    count++;
+                    result += `Click number ${count}...\n`;
+                }
+                result += `Loop stopped because count reached ${limit}.`;
+                whileLoopOutput.textContent = result;
+            };
+            whileLoopBtn.addEventListener('click', runWhileLoop);
+            whileLoopInput.addEventListener('keydown', e => e.key === 'Enter' && runWhileLoop());
+
+            // --- Logical Operators Playground ---
+            const logicalOp1 = document.getElementById('logicalOp1');
+            const logicalOp2 = document.getElementById('logicalOp2');
+            const logicalOpOutput = document.getElementById('logicalOpOutput');
+
+            const checkPermissions = () => {
+                const isLoggedIn = logicalOp1.checked;
+                const isAdmin = logicalOp2.checked;
+                let result = '';
+                
+                // AND (&&) check
+                result += `A && B (is logged in AND admin): ${isLoggedIn && isAdmin}\n`;
+                if (isLoggedIn && isAdmin) {
+                    result += `  -> Access to admin panel GRANTED.\n\n`;
+                } else {
+                    result += `  -> Access to admin panel DENIED.\n\n`;
+                }
+                
+                // OR (||) check
+                result += `A || B (is logged in OR admin): ${isLoggedIn || isAdmin}\n`;
+                if (isLoggedIn || isAdmin) {
+                    result += `  -> Can see the website content.\n\n`;
+                } else {
+                    result += `  -> Must log in to see content.\n\n`;
+                }
+                
+                // NOT (!) check
+                result += `!A (is NOT logged in): ${!isLoggedIn}\n`;
+                if (!isLoggedIn) {
+                    result += `  -> Please log in.`;
+                } else {
+                    result += `  -> Welcome back!`;
+                }
+
+                logicalOpOutput.textContent = result;
+            };
+
+            // Run check on any interaction
+            logicalOp1.addEventListener('change', checkPermissions);
+            logicalOp2.addEventListener('change', checkPermissions);
+            
+            // Initial check on page load to populate the output box
+            checkPermissions();
+        });
+    </script>
+
+</body>
+</html>
+
